@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>اختبار الميدترم: البيئة والاستدامة</title>
+<meta name="claude:search" content="An interactive multiple-choice quiz on environment and sustainability for midterm revision. Answer each question and see at once whether it is right, with the correct answer and a running score.">
+<style>
+:root{color-scheme:light;--bg:#eef4f2;--card:#fff;--ink:#14302b;--line:#c5d8d2;--accent:#0b6e69;--ok:#d5f0dc;--okl:#1d7a3a;--no:#fbdcda;--nol:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1f1c;--card:#172c28;--ink:#e4f1ed;--line:#31514a;--accent:#5cc8bd;--ok:#17442a;--okl:#6fd98e;--no:#4d2220;--nol:#ff9c94}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1f1c;--card:#172c28;--ink:#e4f1ed;--line:#31514a;--accent:#5cc8bd;--ok:#17442a;--okl:#6fd98e;--no:#4d2220;--nol:#ff9c94}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Cairo,Tahoma,sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:2px solid var(--accent);padding:10px 16px;display:flex;justify-content:space-between;gap:8px;z-index:2;font-weight:700}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:3}
+main{max-width:720px;margin:auto;padding:12px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px;direction:ltr}
+p{margin:0 0 8px;font-weight:700}
+button{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:8px;cursor:pointer;padding:6px 12px}
+section button.hint{width:auto;border-style:dashed;color:var(--accent);font-weight:700}
+section button{display:block;width:100%;text-align:left;margin-top:6px}
+section button:disabled{cursor:default}
+button.ok{background:var(--ok);border-color:var(--okl)}
+button.no{background:var(--no);border-color:var(--nol)}
+.msg{direction:rtl;margin-top:8px;font-weight:700}
+</style>
+</head>
+<body>
+<header><span id="score"></span><button id="reset">ابدأ من جديد</button></header>
+<main id="quiz"></main>
+<script>
+// سؤال|الإجابة الصحيحة|اختيارات خاطئة
+const data=`Which resource is considered non-renewable?|Coal|Wind|Solar radiation|Tidal energy
+Which of the following is a renewable energy source?|Solar energy|Coal|Natural gas|Petroleum
+The greenhouse effect is mainly associated with:|Increased atmospheric greenhouse gas concentrations|Decreased ocean temperatures|Reduced solar radiation|Increased soil fertility
+Water conservation helps:|Preserve resources|Waste resources|Reduce sustainability|Increase pollution
+The social pillar includes:|Equality|Inflation|Exchange rates|Tariffs
+How many SDGs are there?|17|16|15|19
+By this method, the majority of carbon moves from the lithosphere to the atmosphere:|Fossil fuel burning|Erosion|Deposition|Weathering
+This carbon isotope is radioactive and very rare:|Carbon-14|Carbon-11|Carbon-12|Carbon-13
+Most global warming is due to the perturbation of which cycle?|Global carbon cycle|Global nitrogen cycle|Global water cycle|All of these cycles equally
+The difference between the phosphorous and carbon cycles is that:|The phosphorous cycle has no gaseous phase but the carbon cycle does|Phosphorous does not enter living entities but carbon does|The phosphorous cycle has a solid phase, the carbon cycle does not|The main phosphorous reservoir is the atmosphere, and rocks for carbon
+Respiration and photosynthesis are central to this process:|Carbon cycle|Nitrogen cycle|Phosphorous cycle|Sulphur cycle
+In the carbon cycle, the human body returns carbon to the atmosphere through:|Cellular respiration|Formation of glucose|Waste products|Photosynthesis
+The role of bacteria in the carbon cycle is:|Breakdown of organic compounds|Chemosynthesis|Photosynthesis|Assimilation of nitrogen compounds
+Checking of re-radiating heat by atmospheric CO2, dust, methane and ozone is known as:|Greenhouse effect|Solar effect|Radioactive effect|Ozone layer
+Surplus atmospheric CO2 increases the greenhouse effect as CO2:|Is opaque to infrared rays|Is not opaque to infrared rays|Precipitates dust in the atmosphere|Reduces atmospheric pressure
+Ultraviolet radiation from sunlight causes a reaction producing:|Ozone|Carbon monoxide|Fluorides|Sulphur dioxide
+Which of the following is not a major greenhouse gas?|Ozone|Water vapour|Methane|Carbon dioxide
+CFCs are crucial in global warming, along with ozone depletion, as each CFC:|Absorbs earthshine in the 10 micron region|Destroys ozone, which cools the earth|Blocks ultraviolet-B radiation|Absorbs solar radiation
+CFCs have a continuing effect on the ozone layer as:|Cl atoms formed by them only act as catalysts in ozone degradation|They are efficiently absorbed by water vapour|They are produced in increasing amounts all over the world|Cl atoms formed by them are used up in ozone degradation
+These have a higher energy level and shorter wavelengths:|Ultraviolet radiation|Infrared radiation|Alpha radiation|Beta radiation
+Which phenomenon eliminates atmospheric carbon dioxide?|Photosynthesis|Burning of fossil fuels|Deforestation|Lightning
+..... is the change in average temperature and weather cycles over a long period.|Climate change|Weather|Greenhouse effect|Water cycle
+With climate change, the planet becomes .....|Warmer|Colder|Smaller|Darker
+Rising temperatures are causing sea levels to .....|Increase|Decrease|Stay constant|Freeze
+Rising water can destroy habitats and displace populations from ..... lying areas.|Low|High|Mountain|Dry
+The increase in global temperature is causing ..... in sea ice.|Reduction|Increase|Stability|Expansion
+The bright surface of ice reflects ..... of the sunlight that hits it back into space.|80%|20%|40%|100%
+Global temperature will keep rising because of ..... already in the .....|Greenhouse gases – atmosphere|Aerosols – ocean|Oxygen – atmosphere|Greenhouse gases – lithosphere
+CO2, CH4 and water vapour are greenhouse gases found in the .....|Atmosphere|Lithosphere|Biosphere|Core
+Greenhouse gas molecules absorb some energy, trapping it in the .....|Atmosphere|Hydrosphere|Lithosphere|Outer space
+The rapid climate change we experience now is due to ..... main human activities.|Three|Two|Five|Seven
+The three main human activities behind rapid climate change are:|Burning fossil fuels, deforestation and reduction of biodiversity|Fishing, mining and tourism|Recycling, farming and trade|Afforestation, solar power and water saving
+USA, EU and China alone have contributed around ..... of greenhouse gases.|60%|20%|40%|90%
+The countries that contributed least to the climate crisis are affected .....|The most|The least|Equally|Not at all
+The increasingly warmer than average temperature of the planet over the 20th century is .....|Global warming|Weather|Ozone depletion|Water cycle
+The bouncing of Earth's heat off greenhouse gases back towards the surface is called .....|Greenhouse effect|Photosynthesis|Reflection by ice|Weathering
+Which of these is a greenhouse gas?|Methane (CH4)|Nitrogen (N2)|Oxygen (O2)|Argon (Ar)
+We measure recent temperature changes directly with a .....|Thermometer|Tree ring|Ice core|Coral
+With a thermometer, we measure recent temperature changes .....|Directly|Indirectly|Historically|Randomly
+We measure long-term temperature changes indirectly through ice cores, coral remains, tree rings and .....|Historical records|Thermometers|Barometers|Rain gauges
+We observe the effects of warmer temperature through:|Melting of glaciers|Falling ocean levels|Growing sea ice|Fewer storms
+The ..... of scientists believe global warming is due to greenhouse emissions from human activity.|Vast majority|Very small minority|Half|None
+A ..... think global warming might be due to natural fluctuations of Earth's temperature.|Very small minority|Vast majority|Large majority|Half of scientists
+Even a 1°C increase in global temperature leads to:|Melting glaciers|Lower sea levels|Fewer diseases|Fewer storms
+The alternative to burning fossil fuels is:|Renewable energy sources|Coal|Petroleum|Natural gas
+Earth's 4 interrelated physical systems are atmosphere, lithosphere, hydrosphere and .....|Biosphere|Stratosphere|Troposphere|Exosphere
+The atmosphere keeps Earth's surface warm enough for water to exist as a .....|Liquid|Solid|Gas|Plasma
+The atmosphere is a mixture of permanent and variable gases as well as .....|Aerosols (suspended microscopic particles)|Rocks|Magma|Soil
+Nitrogen (N2) represents ..... of the atmosphere.|78%|21%|0.9%|50%
+Oxygen (O2) represents ..... of the atmosphere.|21%|78%|0.9%|35%
+Argon (Ar) represents ..... of the atmosphere.|0.9%|21%|78%|5%
+..... is the condition of the atmosphere at a given place and time (short-term change).|Weather|Climate|Season|Global warming
+..... is the average weather at a place over two or three decades.|Climate|Weather|Forecast|Season
+In the troposphere, temperature ..... as altitude increases.|Decreases|Increases|Stays constant|Doubles
+In the stratosphere, temperature ..... as altitude increases.|Increases|Decreases|Stays constant|Drops to zero
+In the mesosphere, temperature ..... as altitude increases.|Decreases|Increases|Stays constant|Doubles
+The estimated temperature without greenhouse gases is .....|-5°C|15°C|0°C|30°C
+The actual average temperature is .....|15°C|-5°C|0°C|30°C`.split("\n").map(l=>l.split("|"));
+const quiz=document.getElementById("quiz"),score=document.getElementById("score");
+let done,right;
+const show=()=>score.textContent=`النتيجة: ${right} من ${done} · الإجمالي ${data.length}`;
+function party(el){
+ const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+ for(let i=0;i<50;i++){
+  const c=document.createElement("i");
+  c.style.cssText=`position:fixed;left:${x}px;top:${y}px;width:8px;height:12px;pointer-events:none;z-index:9;background:hsl(${Math.random()*360} 90% 55%)`;
+  document.body.append(c);
+  const dx=(Math.random()-.5)*320,dy=-60-Math.random()*180;
+  c.animate([{transform:"translate(0,0)",opacity:1},{transform:`translate(${dx}px,${dy}px) rotate(360deg)`,opacity:1,offset:.5},{transform:`translate(${dx*1.3}px,${dy+260}px) rotate(720deg)`,opacity:0}],{duration:900+Math.random()*500,easing:"ease-out"}).onfinish=()=>c.remove();
+ }
+}
+function start(){
+ done=right=0;quiz.textContent="";show();
+ data.forEach(([q,...a],i)=>{
+  const s=document.createElement("section"),p=document.createElement("p"),m=document.createElement("div");
+  p.textContent=`${i+1}. ${q}`;m.className="msg";s.append(p);
+  let good;
+  a.map((t,k)=>[Math.random(),t,k]).sort((x,y)=>x[0]-y[0]).forEach(([,t,k])=>{
+   const b=document.createElement("button");b.textContent=t;s.append(b);
+   if(!k)good=b;
+   b.onclick=()=>{
+    s.querySelectorAll("button").forEach(x=>x.disabled=true);
+    h.disabled=true;good.className="ok";good.textContent="✓ "+good.textContent;
+    done++;
+    if(b===good){right++;m.textContent="صح ✅";party(b)}
+    else{b.className="no";b.textContent="✗ "+b.textContent;m.textContent="غلط ❌ الإجابة الصحيحة متعلّمة بالأخضر"}
+    if(done===data.length)m.textContent+=` — خلصت! نتيجتك ${right} من ${done}`;
+    show();
+   };
+  });
+ const h=document.createElement("button");h.className="hint";h.textContent="💡 تلميح";
+  h.onclick=()=>{good.className="ok";h.disabled=true};
+  s.append(h,m);quiz.append(s);
+ });
+}
+document.getElementById("reset").onclick=()=>{start();scrollTo(0,0)};
+start();
+</script>
+</body>
+</html>
